@@ -80,7 +80,9 @@ public class Main {
         char[][] maze = new char[rows][cols];
 
         for (int i = 0; i < rows; i++) {
-            Arrays.fill(maze[i], '#');
+            for (int j = 0; j < cols; j++) {
+                maze[i][j] = '#';
+            }
         }
 
         Random random = new Random();
@@ -101,22 +103,25 @@ public class Main {
                 {0, -2},
                 {0, 2}
         };
+        for (int i = 0; i < directions.length; i++) {
 
-        List<int[]> shuffled = new ArrayList<>(Arrays.asList(directions));
-        Collections.shuffle(shuffled, random);
+            int randomIndex = random.nextInt(directions.length);
 
-        for (int[] direction : shuffled) {
+            int[] temp = directions[i];
+            directions[i] = directions[randomIndex];
+            directions[randomIndex] = temp;
+        }
+        for (int i = 0; i < directions.length; i++) {
 
-            int newRow = row + direction[0];
-            int newCol = col + direction[1];
+            int newRow = row + directions[i][0];
+            int newCol = col + directions[i][1];
 
             if (newRow > 0 && newRow < maze.length - 1 &&
                     newCol > 0 && newCol < maze[0].length - 1 &&
                     maze[newRow][newCol] == '#') {
 
-                maze[row + direction[0] / 2]
-                        [col + direction[1] / 2] = '.';
-
+                maze[row + directions[i][0] / 2]
+                        [col + directions[i][1] / 2] = '.';
                 maze[newRow][newCol] = '.';
 
                 generatePath(maze, newRow, newCol, random);
